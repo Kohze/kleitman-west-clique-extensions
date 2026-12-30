@@ -1,0 +1,495 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype}
+\usepackage{xcolor,booktabs,fancyhdr,graphicx}
+\definecolor{ink}{HTML}{12344D}
+\definecolor{sea}{HTML}{076660}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdfauthor={Robin Gounder and Samuel Schmidt},
+ pdftitle={Optimal clique extensions in Johnson graphs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Optimal clique extensions}
+\fancyhead[R]{\small\color{sea}Kleitman--West problem}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\B}[1]{\binom{#1}{2}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{2pt plus 1pt}
+\raggedbottom
+\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\av}{\overline d}
+\newcommand{\set}[2]{\binom{#1}{#2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}[1]{\mathcal C(#1)}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\Ph}{\Phi}
+\newcommand{\bad}{\mathcal B}
+\title{\vspace{-30pt}\bfseries\color{ink}Optimal clique extensions in Johnson graphs}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{\small 30 December 2026\vspace{-5pt}}
+\begin{document}
+\maketitle
+\newcommand{\HH}{\mathcal H}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{abstract}
+Let $F$ be a shifted family of $r$-sets. The maximum number of
+neighbors in $F$ of a word outside it is the largest weight
+of a minimal missing word. When membership is decided at the
+two ends of the word and one position is free, a whole line
+can attain this maximum. We give an exact finite extension
+formula and an equality criterion. We then resolve the last
+scale of a recursive decomposition for the fixed-rank
+Kleitman--West problem. The final change can always be made
+with a clique, and in fact must be a clique for every shifted
+optimizer. This improves the bound on either frontier of such
+an optimizer from $O_r(n^{1-1/r!})$ to
+$O_r(n^{1-1/(r-1)!})$.
+\end{abstract}
+
+\section{An extension problem}
+In the Johnson graph $J(N,r)$ two $r$-subsets of $[N]$ are
+neighbors if they differ by one exchange. Write $e(F)$ for
+the number of edges induced by a family $F$. For a fixed
+proper family define
+\[
+ P_F(t)=\max_{X\supseteq F,\ |X|=|F|+t} e(X),\qquad
+ B(F)=\max_{x\notin F} d_F(x),
+\]
+where $d_F$ counts neighbors in $F$. Thus
+\begin{equation}\label{obvious}
+ P_F(t)\le e(F)+t B(F)+\binom t2 .
+\end{equation}
+Equality holds precisely when one can add a clique of $t$
+words all having $B(F)$ contacts with $F$. We give a finite
+condition ensuring this equality for a long interval of
+sizes, with no optimality hypothesis on $F$.
+
+Represent words by increasing tuples, ordered coordinatewise.
+A shifted family is an ideal. Its two frontiers are its
+maximal words and its minimal missing words. The weight
+$\wt(x)=\sum_{i=1}^r(x_i-i)$ counts the decreasing exchanges
+from $x$. A line consists of all words containing a fixed
+$(r-1)$-set.
+
+\begin{lemma}\label{maximum}
+If $F$ is shifted, the function $d_F$ is nonincreasing
+on its complement in the tuple order. In particular
+\[
+ B(F)=\max\{\wt(c):c\text{ is minimal missing for }F\}.
+\]
+\end{lemma}
+\begin{proof}
+Suppose $x$ and $y$ outside $F$ differ by changing $p$
+in $x$ to $q<p$ in $y$. For a neighbor in $F$ obtained
+by changing $p$, use that same neighbor for $y$. For any
+other neighbor containing both $p,q$, again use the
+same neighbor. For a neighbor still containing $p$ but
+not $q$, replace $p$ by $q$. The result belongs to
+$F$ by shifting. The three images are distinguished
+by containing neither letter, both letters, or just
+$q$, and each map is injective. This proves monotonicity
+since these exchanges generate the order. At a minimal
+missing word all decreasing and no increasing exchanges
+enter $F$.
+\end{proof}
+
+\begin{theorem}\label{line}
+Let $a,b\ge0$, $a+b<r$, and $a<d\le r$. Suppose membership
+in a shifted family $F$ depends only on the first $a$
+letters and the last $b$ letters, with the latter
+recorded only when above an integer $U$. In those last
+$b$ positions retain the positions and values of the
+recorded letters. Let $c$ be a minimal missing word of
+maximum weight with $v=c_d\le U$, and put $c_{r+1}=N+1$.
+Then for
+\[
+ 0\le t\le \min(U,c_{d+1}-1)-v+1
+\]
+equality holds in \eqref{obvious}. One may take a shifted
+extension. Every optimal extension adds a clique of words
+having $B(F)$ contacts each.
+\end{theorem}
+\begin{proof}
+Replace $v$ by each integer $u$ from $v$ to
+$\min(U,c_{d+1}-1)$. The resulting words $c(u)$ are
+outside $F$ and form part of a line. Every decreasing
+exchange of $c$ yields a distinct contact of $c(u)$.
+For a decrease of $v$ use the same target from $u$.
+For another decrease to a letter different from $u$
+make that change directly in $c(u)$. This preserves
+the recorded data of the original contact. Indeed the
+first $a$ entries after the decrease are unaffected
+by the choice between $v,u$ since $a<d$, and both
+letters are below the recording threshold or equal to
+it. If the original target is $u>v$, exchange the
+same letter for $v$ instead, giving the original
+contact. Injectivity also follows by separating the
+images according as they contain neither of $v,u$,
+both, or just $u$, for $u>v$.
+Lemma~\ref{maximum} shows there are exactly $\wt(c)$
+contacts. The further $u-v$ decreasing exchanges lead
+to the earlier words on this line. Hence taking an
+initial interval of the line preserves shiftedness.
+Apply \eqref{obvious}.
+\end{proof}
+
+For example, take $F=\binom{[k]}r$ in $J(N,r)$ with
+$r\ge2$ and $r\le k<N$. The minimal missing word is
+$(1,\ldots,r-1,k+1)$. Here $a=0$, $b=1$ and $U=k$.
+The theorem gives the exact answer up to $t=k-r+2$.
+There can be longer lines of maximum contact, for
+instance by varying the last letter when $N-k$ is
+large. The conclusion is a sufficient interval.
+
+\begin{corollary}\label{strip}
+Let $0\le L<U\le N$ with $U-L\ge r$. Suppose that
+membership in a shifted proper family is determined by the
+letters at most $L$ in the first $a$ positions and those
+above $U$ in the last $b$ positions, with $a+b<r$. Then
+\eqref{obvious} is sharp for $0\le t\le U-L-r+1$.
+Moreover every minimal missing word starts a line segment
+of that length with constant contact count.
+\end{corollary}
+\begin{proof}
+A minimal missing word $c$ has at most $b$ letters above
+$U$. Otherwise replace the smallest of them with an
+unused letter in $(L,U]$ and obtain a forbidden smaller
+word with the same records. Write $d$ for the last
+position at most $U$. Then $d\ge r-b>a$ and
+$c_d\le L+r$. Otherwise there is an unused letter
+strictly between $L$ and $c_d$ with which to make the
+same contradiction. Apply Theorem~\ref{line}. Its
+proof of constant contact on a line holds for every
+minimal missing word: use monotonicity from $c$ to
+$c(u)$ instead of maximality.
+\end{proof}
+
+There is also a deletion version. Suppose the record
+condition holds and $F$ is nonempty. Put
+$\delta(F)=\min_{x\in F}d_F(x)$. In the same range,
+\begin{equation}\label{deletion}
+ \max_{H\subseteq F,\ |H|=t} e(F\setminus H)
+   =e(F)-t\delta(F)+\binom t2 .
+\end{equation}
+Indeed complement the family in the graph and reverse
+the labels, interchanging the ends. Degrees into the
+complement for words in $F$ are $r(N-r)-d_F(x)$.
+Equality requires deleting a clique of minimum-degree
+words.
+
+\section{A finite comparison with changes of both signs}
+The line segment also rules out simultaneous changes in
+a neighborhood of a fixed base.
+\begin{lemma}\label{two}
+Let $F$ be a nonempty proper family for which
+\eqref{obvious} and \eqref{deletion} are attained through
+size $T$. Let $X$ maximize $e(X)$ among all families
+of its size. Set $h=|F\setminus X|$ and $y=|X\setminus F|$.
+If
+\[
+ |y-h|\le T,\qquad
+ \max(h,y)<\delta(F)-B(F)+1,
+\]
+then $X$ and $F$ are nested, and their difference is a
+clique (possibly empty).
+\end{lemma}
+\begin{proof}
+Deleting $h$ words costs at least $h\delta(F)-\binom h2$
+and adding $y$ gains at most $yB(F)+\binom y2$.
+For $y\ge h$ the one-sided construction at size $y-h$
+beats this upper bound by
+\[
+ h\big(\delta(F)-B(F)-y+1\big).
+\]
+For $h\ge y$ the corresponding difference equals
+$y(\delta(F)-B(F)-h+1)$. Thus the smaller error must
+vanish. The equality conditions give the conclusion.
+\end{proof}
+
+\begin{lemma}\label{front}
+If two nested shifted families differ by a clique, the
+size of either frontier changes by $O_r(1)$.
+\end{lemma}
+\begin{proof}
+A clique lies on a line or is contained in the $r$-sets
+of a fixed $(r+1)$-set. Indeed two adjacent words have
+intersection $I$ of size $r-1$. A common neighbor not
+containing $I$ must lie in their union, and cannot be
+adjacent to a word on the line through $I$ using a
+letter outside that union. This proves the alternatives,
+including the trivial cases of size at most two.
+
+In the second case the change is bounded because each
+word has at most $r$ immediate predecessors and at most
+$r$ immediate successors. For a line, the difference
+is a chain. Split it into at most $r$ chains according
+to the position of the moving letter. In each piece,
+immediate predecessors obtained by decrementing one
+fixed coordinate form a chain, and the same holds for
+successors. Thus the union of the difference and all its
+immediate neighbors in the order is covered by at most
+$r(2r+1)$ chains. All changed frontier words lie in that
+union, and each frontier is an antichain.
+\end{proof}
+
+\section{The linear scale of the decomposition}
+We now use the decomposition of \cite{Search}. The following
+application is asymptotic and depends on its localization
+arguments. Sections 1 and 2 above are independent of them.
+
+\begin{theorem}\label{main}
+For every fixed $r\ge2$ every shifted family maximizing the
+number of induced edges at its size in $J(n,r)$ has at most
+\[
+ O_r(n^{1-1/(r-1)!})
+\]
+maximal words and at most that many minimal missing words.
+In particular for $r=3$ these counts are $O(\sqrt n)$.
+\end{theorem}
+
+We recall the precise setup at the final scale. Write $N$
+for the current ground size and $k$ for the inner scale,
+with $k/N\to\alpha\ge2^{-1/r}$ and $k\le N$. At a step of
+the decomposition, a shifted base $F$ is supported on
+$[W]$, $W=k+o(k)$, with $W\le N$. Its decision uses
+only the low letters among the first $A$ entries and
+the high letters among the last $b$ entries. The strips
+are $[L]$ and $(U,W]$ with $L=o(k)$ and $U=k-o(k)$.
+Here $A+b<r$, and $b\ge1$ if $W<N$. In that case include
+the upper support restriction in the last letter record,
+allowing Corollary~\ref{strip} on $[N]$. These conventions
+include reversal on a smaller ground.
+
+For such a nonempty proper base we have
+\begin{equation}\label{gap}
+ B(F)\le bk+o(k),\qquad \delta(F)\ge(r-A)k-o(k).
+\end{equation}
+Indeed a minimal missing word supported on $[W]$ has at
+most $b$ high letters, all others at most $L+r$, by the
+proof of Corollary~\ref{strip}. A minimal missing word
+above $W$ can only be $(1,\ldots,r-1,W+1)$. Now use
+Lemma~\ref{maximum}. For the minimum degree, work on
+$[W]$ and apply the same bound to the reversed complement,
+whose last $A$ positions use the opposite strip. Subtract
+from $r(W-r)$, with the full family case immediate.
+Thus Lemma~\ref{two} applies whenever
+\[
+ |X\sym F|\le (1-\eta)k
+\]
+for a fixed $\eta>0$ and all sufficiently large $k$.
+Empty and full bases also have the clique conclusion
+in this range by the one-sided formula.
+
+\paragraph{Rounding when the increment is of linear order.}
+In \cite[Section 3]{Search} take a positive increment
+$y=o(k^m)$ over a base $F_0$ with $m$ free positions,
+where $y=\Omega(k)$ and $y=o(k^2)$. This requires
+$m\ge2$. The new step has $j=1$ and $A=r-1-b$. It
+specifies the first $A$ and last $b$ letters, leaving
+one free letter. Each near cell has all these specified
+letters in the respective new strips and size $k+o(k)$.
+The family $F$ is obtained by adjoining to $F_0$ the
+near cells outside it at least half occupied by $X$.
+It has the record description just used. By
+\cite[Sections 3--5]{Search}, $F$ is shifted and
+$E=|X\sym F|=O(k)$. We sharpen the latter estimate.
+
+\begin{lemma}\label{half}
+In this rounding at $j=1$,
+$E\le(1/2+o(1))k$.
+\end{lemma}
+\begin{proof}
+Put $H(t)=\{t\}(1-\{t\})$ where braces denote fractional
+part. This even periodic function is subadditive, strictly
+so for two nonintegral arguments. Indeed the saving for
+two fractions $p,q$ is $2pq$ for $p+q\le1$ and
+$2(1-p)(1-q)$ otherwise. Also $H(t)<|t|$ for $t\ne0$.
+Take subsequential limits of $E/k$ and
+$u_k=(|X|-|F|)/k$, writing $u=\lim u_k$.
+
+Use the loss
+\[
+ \frac{(1+2b)k(|X|-|F|)-2(e(X)-e(F))}{k^2}.
+\]
+It is at most $H(u)+o(1)$. Indeed one can adjust $F$
+to size $|X|$ by adjoining or removing boundedly many
+near cells in order and using at most one partial
+cell, by the pivot construction in
+\cite[Section 3]{Search}. Whole cells cost $o(1)$.
+A cell filled with $s$ words has score
+$\binom s2+(bk+o(k))s$ by counting decreasing
+exchanges. This gives the claimed cost for the last
+cell by periodicity and symmetry. Optimality now gives
+the upper bound.
+
+For the lower bound first take the near cells outside
+$F_0$. Write $x_i$ for the signed limiting changes there
+in units of $k$, ordered by absolute size and padded by
+zeros. Thus $|x_i|\le1/2$. Each fixed change costs $H(x_i)$
+in the limit. The remaining small changes cost at least
+their total absolute mass in the limit since
+$H(x)/|x|\to1$ at zero. More precisely, keep the first
+$h$ changes, use the bound $O(1/h)$ on each remaining
+absolute change and pass first to the limit in $k$,
+then in $h$. The errors of $o(k)$ per changed word
+sum to $o(k^2)$.
+
+The remaining words outside $F$ are additions.
+The supported words outside the near cells, on $[W]$,
+cost at least their mass in units of $k$, by the
+supported-word calculation of \cite[Section 4]{Search}.
+For clarity about the equality case we detail the
+unsupported estimate. If $z$ words have a letter
+above $W$, count their edges and their contacts with
+the complete family on $[W]$. This bounds their weight
+sum because every decreasing exchange in $X$ ends
+either among these words or on $[W]$. We may take
+$b=1$ for a lower bound on their loss since this
+case requires $b\ge1$.
+
+Extract $(r-1)$-sets occurring in at least $\epsilon k$
+of these words. For fixed $\epsilon>0$ there are
+$O_r(1/\epsilon)$ of them. They lie on $[W]$ for
+large $k$, since each exterior letter has frequency
+$o(k)$ by the enlarged strip choice of
+\cite[Section 4]{Search}. Each extracted group consists
+of words obtained by adding an exterior letter to its
+core. Its size divided by $k$ is at most
+\[
+ (N-W)/k\le 2^{1/r}-1+o(1)<1/2 .
+\]
+Distinct groups are disjoint and cross edges involving
+them cost $O_r(k/\epsilon)$ since each word off a line
+has at most $r$ neighbors on it. A group of limiting
+mass $v$ contributes at most $\binom{vk+o(k)}2$ internal
+edges and at most $W$ contacts per word. Its limiting
+loss is therefore at least $3v-v^2-2v=H(v)$.
+The residual words have internal degree at most
+$r\epsilon k$, and at most $W$ contacts per word.
+Let $\epsilon$ decrease to zero. Equivalently list
+the lines in decreasing size and use the same truncation
+as for the near cells. This gives costs at least $H(v_i)$
+for the positive limiting line masses $v_i$, and at
+least the full remaining mass for the tail.
+
+Combining, let $d_0$ be the unsigned mass outside the
+two lists of nonzero limits, including the supported
+words outside the near cells. Denote the signed remainder
+by $d_1$. We have
+\begin{align*}
+ \lim E/k&=\sum_i |x_i|+\sum_i v_i+d_0,\\
+ u&=\sum_i x_i+\sum_i v_i+d_1,\qquad |d_1|\le d_0,\\
+ H(u)&\ge\sum_i H(x_i)+\sum_i H(v_i)+d_0 .
+\end{align*}
+All series are absolutely convergent. Subadditivity
+forces $d_0=0$ since $H(d_1)<d_0$ otherwise. Two nonzero
+masses would give strict subadditivity already on that
+pair, so at most one remains. Its absolute size is
+at most $1/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Follow the induction in \cite[Section 7]{Search}. The
+rank-two starting point there gives a bounded number
+of frontier words. At higher rank one may pass to any
+sequence with unbounded ratio to the asserted bound,
+and then to subsequences. The initial complete or empty
+approximation, including the orientation at a limiting
+tie, is as in that proof. A dense partial cell is an
+optimal problem of smaller rank. At an endpoint, start
+with one specified position and the nested increment
+given there.
+
+For precision, in a positive increment $y=o(k^m)$
+with $m$ free positions, stop directly only if $y=o(k)$.
+The description preceding \eqref{gap} and the one-sided
+formula then show that the increment is a clique.
+Otherwise choose $1\le j<m$ with $y=\Omega(k^j)$ and
+$y=o(k^{j+1})$ along a subsequence. Refine to
+$\ell=r-j$ specified positions. The rounded base
+uses $o(k)$ additional whole cells. For $j\ge2$,
+\cite[Sections 5--7]{Search} gives either one partial
+cell with an optimal shifted middle family at rank $j$
+or a nested difference of size $o(k^j)$ at the new
+base. In the latter case repeat after a possible
+restriction, complementation and label reversal.
+For $j=1$ use Lemma~\ref{half} and \eqref{gap} to
+apply Lemma~\ref{two}. This also gives a clique
+difference and ends the procedure.
+
+A bound $O(n^{1-\gamma})$ on the two frontiers at a
+tuple level becomes $O(n^{1-\gamma/\ell})$ after
+adding $O(n)$ whole tuples at length $\ell$, by
+\cite[Lemma 3]{Search}. Projection to specified
+coordinates, restriction and reversal there cost at
+most a constant extra per step. A partial cell adds
+at most the frontier bound for its lower-rank optimizer
+to the bounds for the two surrounding ideals.
+Lemma~\ref{front} costs only a constant at termination.
+Consequently the factors dividing the initial
+$\gamma=1$ form a subsequence of $2,3,\ldots,r-1$.
+This proves the claimed bound.
+\end{proof}
+
+As a consequence the search by antichains of
+\cite[Section 1]{Search} can use
+$\lceil n^{1-1/(r-1)!}\rceil\lceil\log_2(n+1)\rceil$
+as the cutoff. The time bound becomes
+$\exp(O_r(n^{1-1/(r-1)!}\log^2 n))$ for the whole
+profile, eventually in $n$ at each fixed rank.
+There is no effective threshold from this argument.
+The count concerns every shifted optimizer, independently
+of faster methods for finding one example at low ranks.
+
+\section{Checks}
+The script \href{https://github.com/Kohze/kleitman-west-clique-extensions/blob/v1.0.0/checks/clique_lines.py}{\texttt{clique\_lines.py}} enumerates all allowed
+record descriptions from Corollary~\ref{strip} on
+$3\le N\le10$ and $2\le r\le\min(5,N-1)$, including
+the empty and full families. It groups the words by
+records and tests predecessor constraints before including
+a group. On these 26 graphs there are 27,998 descriptions
+of 7,488 distinct bases, counting a family once in its
+graph for the latter total. There were 46,146 segments
+from minimal missing words and 164,535 contact checks
+with multiplicity. On $N\le5$ direct enumeration over
+all possible families verified 80 extension and 80
+deletion values, including zero changes. It also checked
+the conclusion of Lemma~\ref{two} in the 50 applicable
+comparisons with unrestricted optimizers. The file
+\href{https://github.com/Kohze/kleitman-west-clique-extensions/blob/v1.0.0/lean/CliqueLines.lean}{\texttt{CliqueLines.lean}} checks selected contact-count
+inequalities, the two comparison identities and algebra
+for the limiting costs. The combinatorial maps, record
+arguments and asymptotic deductions remain paper proofs.
+
+No priority claim is made.
+
+\section*{Sources and verification}
+The \href{https://github.com/Kohze/kleitman-west-clique-extensions/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-clique-extensions/blob/v1.0.0/Optimal-Clique-Extensions-in-Johnson-Graphs.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-clique-extensions/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-clique-extensions/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-clique-extensions/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+declarations. The main theorems rely on the written proofs.
+
+\section*{Generative AI disclosure}
+OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.
+
+\begin{thebibliography}{9}
+\bibitem{Search} R. Gounder and S. Schmidt, \emph{A subexponential
+algorithm for the Kleitman--West problem}, companion preprint,
+30 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,24 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+4fbfe6fa0b3cd26633af3eed2128d5461fbdf5238cc01c3da87fb80174f9e4b5  CliqueLines.lean
+'CliqueLines.commonDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueLines.fiberBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueLines.adjacentCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueLines.segmentSaturation' does not depend on any axioms
+'CliqueLines.segmentLength' depends on axioms: [propext, Quot.sound]
+'CliqueLines.addedWeight' depends on axioms: [propext, Quot.sound]
+'CliqueLines.contactUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueLines.contactExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueLines.addComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueLines.delComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueLines.addStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueLines.delStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueLines.exteriorLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueLines.sumBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueLines.sumAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueLines.strictTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueLines.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueLines.suffixRoom' depends on axioms: [propext, Quot.sound]
+
+replaying CubeReview.CliqueLines
+Exit status 0

@@ -1,0 +1,62 @@
+{
+  "id": "Optimal-Clique-Extensions-in-Johnson-Graphs",
+  "title": "Optimal clique extensions in Johnson graphs",
+  "authors": [
+    {
+      "given-names": "Robin",
+      "family-names": "Gounder",
+      "affiliation": "Vaionex Corporation",
+      "email": "robin@vaionex.com"
+    },
+    {
+      "given-names": "Samuel",
+      "family-names": "Schmidt",
+      "affiliation": "Vaionex Corporation, Cornell University"
+    }
+  ],
+  "date": "2026-12-30",
+  "abstract": "An exact finite extension formula for shifted families and an improved frontier bound for every shifted optimum at fixed rank.",
+  "scope": "The finite extension and deletion criteria are independent. The asymptotic part uses the companion decomposition with an ineffective starting dimension.",
+  "keywords": [
+    "Johnson graph",
+    "Kleitman–West problem",
+    "shifted family",
+    "clique",
+    "edge isoperimetry"
+  ],
+  "pages": 6,
+  "pdf": {
+    "path": "Optimal-Clique-Extensions-in-Johnson-Graphs.pdf",
+    "sha256": "ee0fe9eed92f7dbb379e2588ec9d0e6574c31468494711dd1579bd0c637d8e53",
+    "bytes": 224228
+  },
+  "tex": {
+    "path": "Optimal-Clique-Extensions-in-Johnson-Graphs.tex",
+    "sha256": "95a4b195b71505be66ff09dee6b9bf4817c9717e63e3226db5f97439a6e02d7f",
+    "bytes": 21329
+  },
+  "pdf_url": "https://github.com/Kohze/kleitman-west-clique-extensions/releases/download/v1.0.0/Optimal-Clique-Extensions-in-Johnson-Graphs.pdf",
+  "tex_url": "https://github.com/Kohze/kleitman-west-clique-extensions/releases/download/v1.0.0/Optimal-Clique-Extensions-in-Johnson-Graphs.tex",
+  "repository": "https://github.com/Kohze/kleitman-west-clique-extensions",
+  "source_directory": "https://github.com/Kohze/kleitman-west-clique-extensions/tree/v1.0.0/",
+  "citation": "Optimal-Clique-Extensions-in-Johnson-Graphs.bib",
+  "release": "https://github.com/Kohze/kleitman-west-clique-extensions/releases/tag/v1.0.0",
+  "version": "v1.0.0",
+  "status": "preprint",
+  "resource_type": "report",
+  "ai_disclosure": "OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.",
+  "formal_scope": "The checks cover contact counts, two comparison identities and algebra for limiting costs. The combinatorial maps and asymptotic arguments remain on paper.",
+  "declarations": {
+    "CliqueLines": 18
+  },
+  "lean_sources": [
+    "https://github.com/Kohze/kleitman-west-clique-extensions/blob/v1.0.0/lean/CliqueLines.lean"
+  ],
+  "computations": [
+    "https://github.com/Kohze/kleitman-west-clique-extensions/blob/v1.0.0/checks/clique_lines.py"
+  ],
+  "evidence": [
+    "https://github.com/Kohze/kleitman-west-clique-extensions/blob/v1.0.0/evidence/clique-lines.json",
+    "https://github.com/Kohze/kleitman-west-clique-extensions/blob/v1.0.0/evidence/lean.txt"
+  ]
+}

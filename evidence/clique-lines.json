@@ -1,0 +1,225 @@
+[
+  {
+    "n": 3,
+    "r": 2,
+    "descriptions": 20,
+    "lineWords": 18,
+    "segments": 11,
+    "bases": 4,
+    "extensionValues": 7,
+    "deletionValues": 7
+  },
+  {
+    "n": 4,
+    "r": 2,
+    "descriptions": 44,
+    "lineWords": 58,
+    "segments": 26,
+    "bases": 6,
+    "extensionValues": 14,
+    "deletionValues": 14,
+    "twoSigns": 2
+  },
+  {
+    "n": 4,
+    "r": 3,
+    "descriptions": 42,
+    "lineWords": 39,
+    "segments": 24,
+    "bases": 4,
+    "extensionValues": 7,
+    "deletionValues": 7
+  },
+  {
+    "n": 5,
+    "r": 2,
+    "descriptions": 80,
+    "lineWords": 140,
+    "segments": 50,
+    "bases": 8,
+    "extensionValues": 23,
+    "deletionValues": 23,
+    "twoSigns": 24
+  },
+  {
+    "n": 5,
+    "r": 3,
+    "descriptions": 100,
+    "lineWords": 143,
+    "segments": 65,
+    "bases": 10,
+    "extensionValues": 22,
+    "deletionValues": 22,
+    "twoSigns": 24
+  },
+  {
+    "n": 5,
+    "r": 4,
+    "descriptions": 72,
+    "lineWords": 68,
+    "segments": 42,
+    "bases": 4,
+    "extensionValues": 7,
+    "deletionValues": 7
+  },
+  {
+    "n": 6,
+    "r": 2,
+    "descriptions": 130,
+    "lineWords": 285,
+    "segments": 85,
+    "bases": 10
+  },
+  {
+    "n": 6,
+    "r": 3,
+    "descriptions": 204,
+    "lineWords": 415,
+    "segments": 153,
+    "bases": 23
+  },
+  {
+    "n": 6,
+    "r": 4,
+    "descriptions": 180,
+    "lineWords": 269,
+    "segments": 123,
+    "bases": 10
+  },
+  {
+    "n": 6,
+    "r": 5,
+    "descriptions": 110,
+    "lineWords": 105,
+    "segments": 65,
+    "bases": 4
+  },
+  {
+    "n": 7,
+    "r": 2,
+    "descriptions": 196,
+    "lineWords": 518,
+    "segments": 133,
+    "bases": 12
+  },
+  {
+    "n": 7,
+    "r": 3,
+    "descriptions": 388,
+    "lineWords": 1078,
+    "segments": 342,
+    "bases": 52
+  },
+  {
+    "n": 7,
+    "r": 4,
+    "descriptions": 402,
+    "lineWords": 900,
+    "segments": 335,
+    "bases": 34
+  },
+  {
+    "n": 7,
+    "r": 5,
+    "descriptions": 284,
+    "lineWords": 436,
+    "segments": 200,
+    "bases": 10
+  },
+  {
+    "n": 8,
+    "r": 2,
+    "descriptions": 280,
+    "lineWords": 868,
+    "segments": 196,
+    "bases": 14
+  },
+  {
+    "n": 8,
+    "r": 3,
+    "descriptions": 718,
+    "lineWords": 2654,
+    "segments": 754,
+    "bases": 113
+  },
+  {
+    "n": 8,
+    "r": 4,
+    "descriptions": 912,
+    "lineWords": 3080,
+    "segments": 994,
+    "bases": 140
+  },
+  {
+    "n": 8,
+    "r": 5,
+    "descriptions": 674,
+    "lineWords": 1595,
+    "segments": 596,
+    "bases": 34
+  },
+  {
+    "n": 9,
+    "r": 2,
+    "descriptions": 384,
+    "lineWords": 1368,
+    "segments": 276,
+    "bases": 16
+  },
+  {
+    "n": 9,
+    "r": 3,
+    "descriptions": 1324,
+    "lineWords": 6367,
+    "segments": 1663,
+    "bases": 238
+  },
+  {
+    "n": 9,
+    "r": 4,
+    "descriptions": 2378,
+    "lineWords": 12518,
+    "segments": 3664,
+    "bases": 672
+  },
+  {
+    "n": 9,
+    "r": 5,
+    "descriptions": 1742,
+    "lineWords": 6583,
+    "segments": 2129,
+    "bases": 182
+  },
+  {
+    "n": 10,
+    "r": 2,
+    "descriptions": 510,
+    "lineWords": 2055,
+    "segments": 375,
+    "bases": 18
+  },
+  {
+    "n": 10,
+    "r": 3,
+    "descriptions": 2464,
+    "lineWords": 15069,
+    "segments": 3679,
+    "bases": 491
+  },
+  {
+    "n": 10,
+    "r": 4,
+    "descriptions": 8122,
+    "lineWords": 66883,
+    "segments": 18257,
+    "bases": 3720
+  },
+  {
+    "n": 10,
+    "r": 5,
+    "descriptions": 6238,
+    "lineWords": 41023,
+    "segments": 11909,
+    "bases": 1659
+  }
+]
